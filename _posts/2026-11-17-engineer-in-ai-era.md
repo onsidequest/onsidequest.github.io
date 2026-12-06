@@ -55,3 +55,37 @@ AI가 사람을 대체할 수 있을까? 많은 사람들이 이 질문에 혼�
 '개발자'와 'Software Engineer'라는 용어는 서로 닮은 점이 많지만 가장 큰 차이점은 **책임**을 강조하느냐에 있다.
 
 따라서 AI시대에 SW를 업으로 삼는 사람들은 개발자이기 이전에 Software Engineer로서 자신이 만들어내는 SW에 책임을 질 수 있는 역량과 직업윤리를 가져야 할 것이다.
+
+## Back To Origin
+
+그럼 우리는 지금까지 우리가 만든 소프트웨어에 어떻게 책임을 져 왔을까?
+
+나는 그 답이 이해에 있다고 생각한다. 자신이 이해하고 있는 소프트웨어라야 왜 그렇게 동작하는지 설명할 수 있고, 문제가 생겼을 때 고칠 수 있다. 책임은 이해한 범위까지만 질 수 있다.
+
+소프트웨어의 역사는 이 범위를 지키려는 노력의 역사이기도 하다. 하드웨어가 발전할 때마다 소프트웨어는 한 사람이 이해할 수 있는 크기를 넘어섰고, 그때마다 우리는 논리를 전개하는 틀을 바꾸어 왔다. Dijkstra는 컴퓨팅 도구의 가장 중요한 측면 가운데 하나로, 그 도구가 사용자의 사고 습관에 미치는 영향을 꼽았다.[^humble]
+
+![Dijkstra, The Humble Programmer]({{ '/assets/img/sw-engineer-in-ai-era/dijkstra_thinking_habit.png' | relative_url }}){: width="420"}
+
+1940년대의 초기 컴퓨터인 ENIAC은 프로그램을 바꾸려면 케이블과 스위치를 다시 연결해야 했고, 당시에는 하드웨어와 소프트웨어의 구분이 모호했다. von Neumann은 「First Draft of a Report on the EDVAC」에서 명령어를 데이터와 같은 메모리에 넣는 stored-program 구조를 정리하였고,[^edvac] 이후 프로그램은 기계어와 어셈블리어의 조합으로 만들어지기 시작했다. 이로 인해 프로그램을 바꾸려고 하드웨어를 바꿀 필요는 없어졌지만, 여전히 하드웨어의 구조를 기반으로 코드를 작성해야 했다.
+
+1950년대에는 이 방식이 비용 면에서 한계에 부딪혔다. 프로그래머의 인건비는 컴퓨터 값과 맞먹었고, 그 비싼 컴퓨터가 돌아가는 시간의 1/4에서 1/2은 디버깅에 쓰였다. 이 부담을 덜어 주는 도구들이 있었지만 기계의 연산 속도를 5배에서 10배 정도 느리게 만들었다.[^fortran] 편의와 실행 효율 사이의 간극을 줄이기 위해 FORTRAN이 개발되었다. 이로 인해 프로그래머는 수식과 논리에 집중해서 프로그램을 쓰기 시작했고, compiler가 이를 기계어로 바꾸어 주면서 절차지향 프로그래밍이 자리 잡는 출발점이 되었다.
+
+1960년대에는 IBM OS/360처럼 한 사람이 감당할 수 없는 규모의 프로그램이 등장하기 시작했다. 여기서는 기존 공학에서 당연하게 여겨 온, 인력을 투입한 만큼 생산성이 오른다는 통념과 반대로, 일정이 늦어진 프로젝트에 인력을 더 투입할수록 일정이 더 밀리는 현상이 나타났다. Brooks는 그 이유를 새로 온 사람을 가르치는 비용과, 사람이 늘수록 빠르게 커지는 의사소통 비용에서 찾았다.[^brooks] 한 사람이 전체를 이해할 수 없게 되자, 여러 사람의 이해를 서로 맞추는 일 자체가 큰 비용이 된 것이다.
+
+이러한 문제의 해결책 가운데 하나가 구조적 프로그래밍이다. Dijkstra는 사람의 지적 능력이 정적인 관계를 파악하는 데 맞춰져 있고, 시간에 따라 진행되는 과정을 머릿속에 그리는 능력은 상대적으로 덜 발달해 있다고 보았다. 그래서 글로 쓰인 프로그램과 실행되는 과정 사이의 간극을 최대한 줄여야 한다고 주장했다.[^goto] 코드를 읽는 것만으로 동작을 따라갈 수 있게 하자는 것이다.
+
+Alan Kay는 같은 문제에 다른 방식으로 접근했다. 그는 더 큰 규모를 다루고 복잡성을 줄이려면 자료 구조와 제어 구조를 없애고, 보호된 세포들이 메시지만으로 상호작용하는 생물학적 방식을 택해야 한다고 보았고,[^smalltalk] 이 방식을 객체지향이라고 불렀다. 전체 작업을 나누어 역할과 책임에 따라 객체에 맡기면, 프로그래머는 자신이 맡은 객체, 그리고 다른 객체와 소통하는 인터페이스만 이해하면 된다. 그래서 큰 규모의 프로그램에서도 분업이 쉬워졌다.
+
+## 출처
+
+[^humble]: Edsger W. Dijkstra, "The Humble Programmer", Communications of the ACM 15(10), 1972. [EWD340](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html)
+
+[^edvac]: John von Neumann, "First Draft of a Report on the EDVAC", Moore School of Electrical Engineering, University of Pennsylvania, 1945.
+
+[^fortran]: John Backus, "The History of FORTRAN I, II, and III", ACM SIGPLAN Notices 13(8), 1978, pp. 165–166. [PDF](https://softwarepreservation.computerhistory.org/FORTRAN/paper/p165-backus.pdf)
+
+[^brooks]: Frederick P. Brooks Jr., 『The Mythical Man-Month: Essays on Software Engineering』, Addison-Wesley, 1975.
+
+[^goto]: Edsger W. Dijkstra, "Go To Statement Considered Harmful", Communications of the ACM 11(3), 1968. [EWD215](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html)
+
+[^smalltalk]: Alan C. Kay, "The Early History of Smalltalk", ACM SIGPLAN Notices 28(3), 1993. [웹 문서](https://worrydream.com/EarlyHistoryOfSmalltalk/)
