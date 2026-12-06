@@ -112,6 +112,8 @@ AI의 발전으로 한 사람이 감당할 수 있는 소프트웨어의 범위�
 >
 > 자리가 없는 것을 걱정하지 말고, 그 자리에 설 만한 능력을 갖추었는지를 걱정하라. 남이 나를 알아주지 않는 것을 걱정하지 말고, 남이 알아줄 만한 사람이 되기를 추구하라.[^analects]
 
+AI가 발전하는 지금, 우리는 일자리가 남을지를 논하기 전에 먼저 우리의 업을 되돌아보아야 한다. 우리가 사회에 미치는 영향을 마음에 새기고, AI와 공생하려면 어떤 능력을 갖추어야 하는지부터 생각해야 한다고 믿는다.
+
 ## 출처
 
 [^humble]: Edsger W. Dijkstra, "The Humble Programmer", Communications of the ACM 15(10), 1972. [EWD340](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html)
