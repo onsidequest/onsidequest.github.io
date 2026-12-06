@@ -80,6 +80,30 @@ Alan Kay는 같은 문제에 다른 방식으로 접근했다. 그는 Simula에�
 
 그럼 AI의 등장과 수작업 코딩의 종말은 이러한 역사의 흐름 안에서 해석되어야 할까, 아니면 완전히 다르게 해석되어야 할까?
 
+## Software Engineer in AI era
+
+나는 앞서 인용한 Dijkstra의 말에서 출발해야 한다고 생각한다. 도구는 그것을 쓰는 사람의 사고 습관을 바꾼다. 최근 AI로 코딩을 해 오면서, 코드를 논리적으로 작성하는 능력이 전보다 확실히 떨어졌음을 느꼈다. 이런 상황에서 내가 소프트웨어를 코드 수준에서 이해했다고 보증할 수 있을까? 솔직히 그것은 이상에 가깝다고 본다. 그렇다고 이해를 완전히 놓을 수는 없다.
+
+Claude Code 팀이 코드 리뷰를 하는 방식을 봐도 사람이 리뷰에서 완전히 빠진 것은 아니다. 코드를 읽는 일의 대부분은 Claude에게 넘겼지만, 위험도가 높은 변경은 여전히 사람이 승인해야 하고, 누가 코드를 썼든 출시되는 모든 변경은 사람이 책임진다.[^codereview]
+
+이해의 빈자리를 메우기 위해 [스펙 기반 개발](https://ko.wikipedia.org/wiki/명세_주도_개발), 결과 기반 개발, [테스트 기반 개발](https://ko.wikipedia.org/wiki/테스트_주도_개발) 같은 방법론이 이야기되고 있다. 하지만 이들은 모두 코드를 읽고 이해하던 기존 방식과는 사뭇 다른 접근법이다.
+
+그런데 AI 이전에도 승인하는 사람이 모두 코드를 끝까지 읽고 승인한 것은 아니다. 우리 회사의 품질팀은 요구사항을 기반으로 TC를 만들고, 이 TC로 테스트를 진행한다. 코드를 보지 않고 소프트웨어를 보증하는 구조는 AI가 등장하기 전부터 있었던 것이다.
+
+법규와 규제로 이를 강제하는 분야도 있다. 미국에서 의료기기는 위험도에 따라 Class I, II, III으로 나뉘고, 등급에 따라 FDA의 심사를 거쳐야 판매할 수 있다.[^fda-class] FDA는 심사 때 요구사항 명세, 설계, 개발·형상 관리 방식, 테스트 결과 같은 문서를 요구한다.[^fda-software] 소프트웨어를 정해진 수준으로 정의하고 개발하고 관리해 왔음을 보여야 한다는 뜻이다. 개발 절차를 강제해서, 개인이 소프트웨어를 이해하도록 프로세스로 압박하는 셈이다.
+
+이렇게 보면 객체지향 방법론이나 디자인 패턴 같은 기존의 사고 틀도 "그렇게 작성해야 좋은 코드다"라는 관점보다, 그 틀이 우리가 코드를 이해하는 데 얼마나 도움이 되는가로 유용성을 따져 보아야 할 것이다.
+
+나는 AI의 발전이 IBM OS/360의 등장과 비슷한 구조를 띤다고 본다. 당시에도 내가 직접 보지 않은 코드와 맞물려 동작하는 것을 어떻게 보증하느냐는 고민이 있었을 것이다. 하지만 그때의 논의에서도 자신이 책임지는 코드에 대한 이해는 늘 전제되어 있었다.
+
+AI의 발전으로 한 사람이 감당할 수 있는 소프트웨어의 범위는 넓어졌지만, 그 정도는 사람마다 크게 다르다고 생각한다. 이해할 수 있는 범위가 넓은 사람은 AI 덕분에 감당할 수 있는 프로젝트의 범위가 지수적으로 늘어났지만, 그렇지 않은 사람도 있다.
+
+결국 각자 자신이 만드는 소프트웨어의 특성에 맞게, 객체지향 프로그래밍과 같은 역할을 해 줄 자신만의 방법론을 찾아야 한다. 여러 실험을 거쳐, 자신의 사고방식에 맞게 코드의 논리를 효과적으로 이해할 수 있는 체계를 만들어야 할 것이다. 어떤 사람에게는 문서를 이해하는 것이, 어떤 사람에게는 테스트를 세심하게 짜는 것이, 또 어떤 사람에게는 코드를 직접 읽는 것이 맞을 수 있다. AI로 개인의 능력이 커진 만큼 소프트웨어를 개발하는 방법론도 다양해지지 않을까 싶다.
+
+다만 이 모든 논의는 개인이 Software Engineer로서의 책임과 직업윤리를 바탕으로 보증한다는 자세를 전제로 한다. 이해하지 못한 코드로 사기를 치기가 너무 쉬운 세상이기 때문이다.
+
+조직 차원에서는 소프트웨어의 등급을 더 세분화하고, 개인이 AI를 쓰면서 놓치는 인지의 빈틈을 프로세스로 보완하는 체계가 필요할 것이다.
+
 ## 출처
 
 [^humble]: Edsger W. Dijkstra, "The Humble Programmer", Communications of the ACM 15(10), 1972. [EWD340](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html)
@@ -93,3 +117,9 @@ Alan Kay는 같은 문제에 다른 방식으로 접근했다. 그는 Simula에�
 [^goto]: Edsger W. Dijkstra, "Go To Statement Considered Harmful", Communications of the ACM 11(3), 1968. [EWD215](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html)
 
 [^smalltalk]: Alan C. Kay, "The Early History of Smalltalk", ACM SIGPLAN Notices 28(3), 1993. [웹 문서](https://worrydream.com/EarlyHistoryOfSmalltalk/)
+
+[^codereview]: Addy Osmani, Morgan Westlee Lunt, Qing Wang, "How the Claude Code team does code review", claude.dev Blog, 2026. [웹 문서](https://claude.dev/blog/solving-code-review-at-anthropic/)
+
+[^fda-class]: U.S. Food and Drug Administration, "Classify Your Medical Device". [웹 문서](https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device)
+
+[^fda-software]: U.S. Food and Drug Administration, "Content of Premarket Submissions for Device Software Functions", 2023. [웹 문서](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions)
